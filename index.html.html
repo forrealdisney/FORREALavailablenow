@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Available Now — FORREAL Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14170f; --paper:#eee7d6; --brass:#b3925a; --brass-bright:#d4b483;
+    --brick:#8a3324; --line:rgba(238,231,214,0.16); --green:#7fbf8a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--ink); color:var(--paper); font-family:'Archivo',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+
+  header.masthead{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 6vw; border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--brass-bright);
+  }
+  header.masthead .mark{
+    font-family:'Fraunces',serif; font-weight:600; font-size:20px; color:var(--paper); text-transform:none;
+  }
+
+  .hero{
+    padding: 7vh 6vw 5vh; border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--brass-bright); margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif; font-weight:500; font-style:italic;
+    font-size:clamp(34px,5vw,62px); line-height:1.05; letter-spacing:-0.01em; max-width:16ch;
+  }
+  h1 .roman{ font-style:normal; font-weight:400; color:var(--brass-bright); }
+  .dek{
+    margin-top:18px; max-width:56ch; font-size:15.5px; line-height:1.6;
+    color:rgba(238,231,214,0.75);
+  }
+  .meta-row{
+    margin-top:26px; display:flex; gap:28px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:rgba(238,231,214,0.5);
+  }
+  .meta-row strong{ color:var(--paper); font-weight:500; }
+
+  /* Controls */
+  .controls{
+    position:sticky; top:0; z-index:20;
+    background:rgba(20,23,15,0.94); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:18px 6vw;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    justify-content:space-between;
+  }
+  .pills{ display:flex; gap:8px; flex-wrap:wrap; }
+  .pill{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em;
+    text-transform:uppercase; padding:8px 14px; border:1px solid var(--line);
+    background:transparent; color:rgba(238,231,214,0.7); cursor:pointer;
+    border-radius:2px; transition:all 0.25s ease; white-space:nowrap;
+  }
+  .pill:hover{ border-color:var(--brass); color:var(--paper); }
+  .pill.active{ background:var(--brass-bright); border-color:var(--brass-bright); color:var(--ink); }
+
+  .sort-toggle{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em;
+    text-transform:uppercase; padding:8px 14px; border:1px solid var(--brass);
+    background:transparent; color:var(--brass-bright); cursor:pointer; border-radius:2px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .sort-toggle:hover{ background:var(--brass); color:var(--ink); }
+
+  /* Grid */
+  .grid-wrap{ padding: 5vh 6vw 10vh; }
+  .count-line{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.08em;
+    text-transform:uppercase; color:rgba(238,231,214,0.45); margin-bottom:24px;
+  }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px;
+  }
+  .card{
+    border:1px solid var(--line); padding:24px; position:relative;
+    transition:border-color 0.3s ease, transform 0.3s ease;
+    display:flex; flex-direction:column; opacity:0; animation:rise 0.5s ease forwards;
+  }
+  .card:hover{ border-color:var(--brass); transform:translateY(-3px); }
+  @keyframes rise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .card .neighborhood{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--brass-bright); margin-bottom:10px;
+  }
+  .card .address{
+    font-family:'Fraunces',serif; font-size:20px; font-weight:500; line-height:1.25;
+    color:var(--paper); margin-bottom:2px;
+  }
+  .card .unit{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:rgba(238,231,214,0.45);
+    margin-bottom:16px;
+  }
+  .card .layout{
+    font-size:14px; color:rgba(238,231,214,0.78); margin-bottom:18px; line-height:1.4;
+  }
+  .card .price-row{
+    margin-top:auto; display:flex; justify-content:space-between; align-items:baseline;
+    padding-top:16px; border-top:1px solid var(--line);
+  }
+  .card .price{
+    font-family:'Fraunces',serif; font-style:italic; font-size:22px; color:var(--brass-bright);
+  }
+  .card .status{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em;
+    text-transform:uppercase; color:#cfead2;
+  }
+  .card .status::before{
+    content:""; width:5px; height:5px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 0 3px rgba(127,191,138,0.15);
+  }
+  .card .inquire{
+    margin-top:16px; display:block; text-align:center; padding:12px;
+    border:1px solid var(--brass); color:var(--paper); text-decoration:none;
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em;
+    text-transform:uppercase; transition:background 0.3s ease, color 0.3s ease;
+  }
+  .inquire:hover{ background:var(--brass-bright); color:var(--ink); }
+
+  .empty{
+    padding:60px 0; text-align:center; color:rgba(238,231,214,0.4);
+    font-family:'Fraunces',serif; font-style:italic; font-size:18px;
+  }
+
+  footer{
+    padding:36px 6vw 60px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:rgba(238,231,214,0.4);
+  }
+  footer .brick{ color:var(--brick); }
+  footer .contact{ text-align:right; line-height:1.6; }
+
+  @media (max-width:640px){
+    .controls{ position:static; }
+    .grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mark">FORREAL</div>
+  <div>Available Now</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">FORREAL Magazine — Rental Directory</div>
+  <h1>Every open door,<br><span class="roman">right now.</span></h1>
+  <p class="dek">A living list of available rentals across Manhattan and Queens, curated and updated directly by Disney Foote. Filter by neighborhood, browse by price, and inquire on anything that fits.</p>
+  <div class="meta-row">
+    <div>Last Updated: <strong id="lastUpdated">—</strong></div>
+    <div>Units Listed: <strong id="unitCount">—</strong></div>
+    <div>Status: <strong style="color:#cfead2;">All Immediate Move-In</strong></div>
+    <div>Source: <strong id="syncStatus">Static Snapshot</strong></div>
+  </div>
+</section>
+
+<div id="syncBanner" style="display:none; padding:12px 6vw; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.04em; background:rgba(138,51,36,0.18); color:#e8c4bb; border-bottom:1px solid var(--line);"></div>
+
+<div class="controls">
+  <div class="pills" id="pills"></div>
+  <div style="display:flex; gap:8px;">
+    <button class="sort-toggle" id="refreshBtn" title="Re-fetch from Google Sheet">↻ Refresh</button>
+    <button class="sort-toggle" id="sortToggle">Price: Low → High</button>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="count-line" id="countLine"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <div>FORREAL Magazine <span class="brick">·</span> Available Now Directory</div>
+  <div class="contact">Disney Foote · Manhattan Realty Group<br>Contact details to be added</div>
+</footer>
+
+<script>
+  // ====== CONFIGURE THIS ======
+  // Paste the "Publish to web" CSV link for the specific tab here.
+  // File > Share > Publish to web > select the tab > CSV > Publish.
+  // URL looks like: https://docs.google.com/spreadsheets/d/e/{ID}/pub?gid={GID}&single=true&output=csv
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRTNSH5Tdil_m7VxlElBOXt2otzcRWCAO7z10bVYnzdJAP5tohQWpMOizYL4ysoh7WPJvF1KRqL1hXE/pub?gid=762379938&single=true&output=csv";
+  // Expected sheet layout — column A is ignored entirely.
+  // Column B = Date | C = Neighborhood | D = Price | E = Address | F = Unit | G = Layout
+  // =============================
+
+  const FALLBACK_LISTINGS = [
+    {date:"2026-08-12", neighborhood:"Washington Heights", price:2450, address:"523 West 187th Street", unit:"0005A", layout:"1 BDR / 1 BA — 514 sf"},
+    {date:"2026-08-12", neighborhood:"Washington Heights", price:2480, address:"523 West 187th Street", unit:"0006A", layout:"1 BDR / 1 BA — 514 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:2545, address:"245-30 Grand Central Parkway", unit:"0006K", layout:"1 BDR / 1 BA — 853 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:2639, address:"245-30 Grand Central Parkway", unit:"0005K", layout:"1 BDR / 1 BA — 853 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2725, address:"144-74 Northern Blvd", unit:"0007Q", layout:"Studio / 1 BA — 462 sf"},
+    {date:"2026-08-12", neighborhood:"Washington Heights", price:2735, address:"605 West 170th Street", unit:"0003E", layout:"1 BDR / 1 BA — 763 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:2775, address:"245-20 Grand Central Parkway", unit:"0006H", layout:"1 BDR / 1 BA — 803 sf"},
+    {date:"2026-08-12", neighborhood:"Hell's Kitchen", price:2775, address:"305 West 45th Street", unit:"0006K", layout:"Studio / 1 BA — 208 sf"},
+    {date:"2026-08-12", neighborhood:"Inwood", price:2775, address:"656 West 204th Street", unit:"34", layout:"1 BDR / 1 BA — 684 sf"},
+    {date:"2026-08-10", neighborhood:"Inwood", price:2800, address:"4960 Broadway", unit:"1D", layout:"Studio / 1 BA"},
+    {date:"2026-08-10", neighborhood:"Inwood", price:2800, address:"4960 Broadway", unit:"1F", layout:"Studio / 1 BA"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2825, address:"144-74 Northern Blvd", unit:"0008Q", layout:"Studio / 1 BA — 462 sf"},
+    {date:"2026-08-12", neighborhood:"Upper East Side", price:2850, address:"523 East 85th Street", unit:"4B", layout:"Studio / 1 BA"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2850, address:"144-74 Northern Blvd", unit:"0006C", layout:"Studio / 1 BA — 462 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2850, address:"144-74 Northern Blvd", unit:"0008E", layout:"Studio / 1 BA — 398 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:2854, address:"245-20 Grand Central Parkway", unit:"0006G", layout:"1 BDR / 1 BA — 800 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2875, address:"144-74 Northern Blvd", unit:"0007C", layout:"Studio / 1 BA — 462 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2875, address:"144-74 Northern Blvd", unit:"00PHE", layout:"Studio / 1 BA — 398 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:2900, address:"144-74 Northern Blvd", unit:"0005V", layout:"Studio / 1 BA — 438 sf"},
+    {date:"2026-08-12", neighborhood:"Washington Heights", price:2900, address:"620 West 171st Street", unit:"0001H", layout:"1 BDR / 1 BA — 766 sf"},
+    {date:"2026-08-12", neighborhood:"Upper West Side", price:2950, address:"53 West 72nd Street", unit:"0003B", layout:"Studio / 1 BA — 285 sf"},
+    {date:"2026-08-11", neighborhood:"Upper East Side", price:3000, address:"333 East 84th Street", unit:"2C", layout:"Studio / 1 BA"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:3000, address:"245-10 Grand Central Parkway", unit:"0006C", layout:"2 BDR / 1 BA — 896 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:3024, address:"245-30 Grand Central Parkway", unit:"0004E", layout:"2 BDR / 1 BA — 948 sf"},
+    {date:"2026-08-12", neighborhood:"Bayside/Douglaston, Queens", price:3073, address:"245-20 Grand Central Parkway", unit:"LOBM0", layout:"1 BDR w/D/A / 1 BA — 852 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:3125, address:"144-74 Northern Blvd", unit:"0005L", layout:"1 BDR / 1 BA — 549 sf"},
+    {date:"2026-08-12", neighborhood:"Flushing, Queens", price:3150, address:"144-74 Northern Blvd", unit:"0005H", layout:"1 BDR / 1 BA — 550 sf"}
+  ];
+
+  let listings = [...FALLBACK_LISTINGS];
+  let activeNeighborhood = "All";
+  let sortAsc = true;
+
+  const grid = document.getElementById('grid');
+  const pillsWrap = document.getElementById('pills');
+  const countLine = document.getElementById('countLine');
+  const sortToggle = document.getElementById('sortToggle');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const syncStatus = document.getElementById('syncStatus');
+  const syncBanner = document.getElementById('syncBanner');
+
+  // ---- Minimal RFC4180-ish CSV parser (handles quoted fields with commas) ----
+  function parseCSV(text){
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+    for(let i = 0; i < text.length; i++){
+      const c = text[i], next = text[i+1];
+      if(inQuotes){
+        if(c === '"' && next === '"'){ field += '"'; i++; }
+        else if(c === '"'){ inQuotes = false; }
+        else { field += c; }
+      } else {
+        if(c === '"'){ inQuotes = true; }
+        else if(c === ','){ row.push(field); field = ''; }
+        else if(c === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
+        else if(c === '\r'){ /* skip */ }
+        else { field += c; }
+      }
+    }
+    if(field.length || row.length){ row.push(field); rows.push(row); }
+    return rows.filter(r => r.length && r.some(cell => cell.trim() !== ''));
+  }
+
+  function parsePrice(raw){
+    const n = parseFloat(String(raw).replace(/[^0-9.]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+
+  function normalizeDate(raw){
+    const s = String(raw).trim();
+    // MM/DD/YYYY -> YYYY-MM-DD
+    const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(m){ return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`; }
+    return s; // assume already YYYY-MM-DD or fallback
+  }
+
+  function csvToListings(rows){
+    if(rows.length < 2) throw new Error('Sheet appears empty');
+    // Fixed column mapping — reads columns B–G only, ignoring column A entirely.
+    // A=0(ignored) B=1(Date) C=2(Neighborhood) D=3(Price) E=4(Address) F=5(Unit) G=6(Layout)
+    const dateI = 1, neighI = 2, priceI = 3, addrI = 4, unitI = 5, layoutI = 6;
+    return rows.slice(1)
+      .filter(r => r.length > layoutI)
+      .map(r => ({
+        date: normalizeDate(r[dateI]),
+        neighborhood: (r[neighI] || '').trim(),
+        price: parsePrice(r[priceI]),
+        address: (r[addrI] || '').trim(),
+        unit: (r[unitI] || '').trim(),
+        layout: (r[layoutI] || '').trim()
+      }))
+      .filter(l => l.address);
+  }
+
+  async function loadFromSheet(showBanco){
+    if(!SHEET_CSV_URL){
+      syncStatus.textContent = 'Static Snapshot';
+      return;
+    }
+    try{
+      syncStatus.textContent = 'Syncing…';
+      const res = await fetch(SHEET_CSV_URL, {cache: 'no-store'});
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const rows = parseCSV(text);
+      const parsed = csvToListings(rows);
+      if(parsed.length === 0) throw new Error('No rows parsed from sheet');
+      listings = parsed;
+      syncStatus.textContent = 'Live — Google Sheet';
+      syncBanner.style.display = 'none';
+      buildPills();
+      render();
+    } catch(err){
+      listings = [...FALLBACK_LISTINGS];
+      syncStatus.textContent = 'Static Snapshot (sync failed)';
+      syncBanner.style.display = 'block';
+      syncBanner.textContent = 'Live sheet unavailable right now — showing the last saved list instead. (' + err.message + ')';
+      buildPills();
+      render();
+    }
+  }
+
+  function fmtDate(d){
+    const [y,m,day] = d.split('-');
+    return `${m}/${day}/${y}`;
+  }
+
+  function money(n){
+    return '$' + n.toLocaleString('en-US');
+  }
+
+  let neighborhoods = ["All"];
+
+  function buildPills(){
+    neighborhoods = ["All", ...new Set(listings.map(l => l.neighborhood))];
+    if(!neighborhoods.includes(activeNeighborhood)) activeNeighborhood = "All";
+  }
+
+  function renderPills(){
+    pillsWrap.innerHTML = '';
+    neighborhoods.forEach(n => {
+      const btn = document.createElement('button');
+      btn.className = 'pill' + (n === activeNeighborhood ? ' active' : '');
+      btn.textContent = n;
+      btn.onclick = () => { activeNeighborhood = n; render(); };
+      pillsWrap.appendChild(btn);
+    });
+  }
+
+  function render(){
+    renderPills();
+    let filtered = activeNeighborhood === "All"
+      ? [...listings]
+      : listings.filter(l => l.neighborhood === activeNeighborhood);
+
+    filtered.sort((a,b) => sortAsc ? a.price - b.price : b.price - a.price);
+
+    grid.innerHTML = '';
+    countLine.textContent = `${filtered.length} unit${filtered.length !== 1 ? 's' : ''} shown`;
+
+    if(filtered.length === 0){
+      grid.innerHTML = '<div class="empty">Nothing here right now — check back soon.</div>';
+      return;
+    }
+
+    filtered.forEach((l, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = (i * 0.03) + 's';
+      card.innerHTML = `
+        <div class="neighborhood">${l.neighborhood}</div>
+        <div class="address">${l.address}</div>
+        <div class="unit">Unit ${l.unit}</div>
+        <div class="layout">${l.layout}</div>
+        <div class="price-row">
+          <div class="price">${money(l.price)}<span style="font-size:12px; font-style:normal; color:rgba(238,231,214,0.5);">/mo</span></div>
+          <div class="status">Immediate</div>
+        </div>
+        <a class="inquire" href="https://renter.turbotenant.com/general-prescreener/T3duZXI6NzM4ODYz" target="_blank" rel="noopener">Inquire</a>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  sortToggle.onclick = () => {
+    sortAsc = !sortAsc;
+    sortToggle.textContent = sortAsc ? 'Price: Low → High' : 'Price: High → Low';
+    render();
+  };
+
+  refreshBtn.onclick = () => loadFromSheet(true);
+
+  function updateMeta(){
+    document.getElementById('unitCount').textContent = listings.length;
+    document.getElementById('lastUpdated').textContent = fmtDate(
+      listings.reduce((max, l) => l.date > max ? l.date : max, listings[0].date)
+    );
+  }
+
+  const originalRender = render;
+  render = function(){
+    updateMeta();
+    originalRender();
+  };
+
+  buildPills();
+  render();
+  loadFromSheet();
+</script>
+
+</body>
+</html>
